@@ -1,9 +1,18 @@
 
 import './App.css'
 import Batsman from './Batsman';
+import User from './User';
+import { Suspense } from "react";
 
+const fetchUsers= async()=>{
+  const res = await fetch('https://jsonplaceholder.typicode.com/users');
+  return res.json();
+}
 
 function App() {
+
+  const userPromise = fetchUsers();
+
   function Click(){
     alert("i am clicked");
   }
@@ -13,6 +22,14 @@ function App() {
   return (
     <>
       <h1>Vite + React</h1>
+       
+      <Suspense fallback={ <h3>Loading ...</h3>
+      }>
+        <User userPromise={userPromise}></User>
+
+      </Suspense>
+
+
       <Batsman></Batsman>
 
     
